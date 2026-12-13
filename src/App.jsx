@@ -187,7 +187,7 @@ export default function App() {
 
   return (
     <div 
-      className="min-h-screen text-gray-800 flex flex-col font-sans bg-cover bg-center bg-no-repeat relative selection:bg-[#cb000b] selection:text-white"
+      className="h-dvh overflow-hidden text-gray-800 flex flex-col font-sans bg-cover bg-center bg-no-repeat relative selection:bg-[#cb000b] selection:text-white"
       style={{ backgroundColor: '#FFFFFF', backgroundImage: `url(${bgImageUrl})` }}
     >
       {/* 
@@ -288,7 +288,7 @@ export default function App() {
       </header>
 
       {/* 중앙 메인 송출 뷰 (z-10 제거하여 팝업이 전체 화면을 덮도록 설정) */}
-      <main className="relative w-full max-w-[1720px] mx-auto px-6 pt-2 pb-2 flex-grow flex flex-col justify-start items-center">
+      <main className="relative w-full max-w-[1720px] mx-auto px-6 pt-10 pb-4 flex-1 min-h-0 flex flex-col items-center">
         {activeTab === 'sentence' && <SentenceQuiz index={sentenceIndex} setIndex={setSentenceIndex} />}
         {activeTab === 'image' && <ImageQuiz index={imageIndex} setIndex={setImageIndex} />}
         {activeTab === 'prizes' && <PrizeBoard key={prizeResetKey} />}

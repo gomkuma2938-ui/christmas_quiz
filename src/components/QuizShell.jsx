@@ -30,7 +30,7 @@ export default function QuizShell({ index, setIndex, total, answer, children }) 
   }, [handleNext, handlePrev, isIntro]);
 
   return (
-    <div className="w-full flex items-center justify-center gap-5 select-none">
+    <div className="w-full h-full flex items-center justify-center gap-5 select-none">
       <button
         onClick={handlePrev}
         className="w-16 h-16 md:w-20 md:h-20 bg-white hover:bg-[#feefde] text-[#cb000b] rounded-full flex items-center justify-center shadow-xl transition-all transform hover:scale-105 active:scale-95 flex-shrink-0 border border-[#fdc879]"
@@ -39,7 +39,7 @@ export default function QuizShell({ index, setIndex, total, answer, children }) 
         <ChevronLeft className="w-10 h-10 md:w-12 md:h-12 stroke-[3]" />
       </button>
 
-      <div className="w-full max-w-[1600px] h-[calc(100dvh-185px)] min-h-[480px] flex items-stretch justify-center gap-6">
+      <div className="w-full max-w-[1600px] h-full flex items-stretch justify-center gap-6">
         {children}
       </div>
 
