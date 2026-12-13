@@ -5,7 +5,7 @@ import { Eye, X, Smartphone, RefreshCw, Music, SkipForward, Volume2, VolumeX } f
 import { SENTENCE_QUIZZES, IMAGE_QUIZZES, INITIAL_PRIZES } from '../data/quizData';
 
 export default function MobileRemote() {
-  const [pin, setPin] = useState('4259');
+  const [pin, setPin] = useState('');
   const [isConnected, setIsConnected] = useState(false);
   const [isConnecting, setIsConnecting] = useState(false);
   const [gameState, setGameState] = useState({
@@ -30,12 +30,6 @@ export default function MobileRemote() {
   ];
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const urlPin = params.get('pin');
-    if (urlPin) {
-      setPin(urlPin);
-      connectToHost(urlPin);
-    }
 
     return () => {
       attemptIdRef.current++;
@@ -193,7 +187,7 @@ export default function MobileRemote() {
           <Smartphone className="w-8 h-8" />
         </div>
         <h2 className="text-2xl font-black text-[#cb000b] mb-1">사회자 무선 리모컨</h2>
-        <p className="text-xs font-bold text-gray-500 mb-6">방송실 화면의 PIN 번호(기본 4259)를 확인하세요</p>
+        <p className="text-xs font-bold text-gray-500 mb-6">방송실 화면에 떠 있는 PIN 번호를 입력하세요</p>
 
         <div className="w-full max-w-xs space-y-3">
           <input

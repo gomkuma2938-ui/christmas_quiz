@@ -40,8 +40,8 @@ export default function App() {
     }
   });
 
-  const [roomPin] = useState('4259');
-  const [showRemoteModal, setShowRemoteModal] = useState(false);
+  const [roomPin] = useState(() => String(Math.floor(1000 + Math.random() * 9000)));
+  const [showRemoteModal, setShowRemoteModal] = useState(true);
   const [isRemoteConnected, setIsRemoteConnected] = useState(false);
   
   const connsRef = useRef([]);
@@ -89,6 +89,7 @@ export default function App() {
     peer.on('connection', (conn) => {
       connsRef.current.push(conn);
       setIsRemoteConnected(true);
+      setShowRemoteModal(false);
 
       conn.on('open', () => {
         conn.send({
@@ -169,7 +170,7 @@ export default function App() {
     });
   };
 
-  const remoteUrl = `${window.location.origin}${window.location.pathname}?remote=true&pin=${roomPin}`;
+  const remoteUrl = `${window.location.origin}${window.location.pathname}?remote=true`;
   const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(remoteUrl)}`;
 
   return (
@@ -299,7 +300,7 @@ export default function App() {
             </button>
 
             <h3 className="text-xl font-black text-[#cb000b] mb-1">사회자 스마트폰 연결</h3>
-            <p className="text-xs text-gray-500 mb-4">폰 카메라로 QR을 찍으면 바로 연결됩니다</p>
+            <p className="text-xs text-gray-500 mb-4">폰 카메라로 QR을 찍고 아래 PIN을 입력하세요</p>
 
             <div className="bg-white p-3 rounded-2xl border border-gray-200 inline-block shadow-sm mb-4">
               <img src={qrCodeUrl} alt="리모컨 QR 코드" className="w-44 h-44 mx-auto" />
