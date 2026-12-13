@@ -39,9 +39,10 @@ export default function QuizShell({ index, setIndex, total, answer, children }) 
         <ChevronLeft className="w-10 h-10 md:w-12 md:h-12 stroke-[3]" />
       </button>
 
-      <div className="w-full max-w-[1600px] h-full flex items-stretch justify-center gap-6">
+      <div key={index} className="quiz-slide w-full max-w-[1600px] h-full flex items-stretch justify-center gap-6">
         {children}
       </div>
+      <style>{`@keyframes quiz-slide { from { opacity: 0; transform: translateX(48px); } to { opacity: 1; transform: translateX(0); } } .quiz-slide { animation: quiz-slide 0.35s ease-out; }`}</style>
 
       <button
         onClick={handleNext}

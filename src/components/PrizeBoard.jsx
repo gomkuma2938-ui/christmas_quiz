@@ -53,6 +53,10 @@ export default function PrizeBoard() {
         .transform-style-3d { transform-style: preserve-3d; }
         .backface-hidden { backface-visibility: hidden; }
         .rotate-y-180 { transform: rotateY(180deg); }
+        @keyframes prize-pop { 0% { transform: scale(0.7); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
+        .prize-pop { animation: prize-pop 0.45s ease-out; }
+        @keyframes sparkle { 0%,100% { opacity: 0.2; transform: scale(0.8) rotate(0deg); } 50% { opacity: 1; transform: scale(1.25) rotate(20deg); } }
+        .sparkle { animation: sparkle 1s ease-in-out infinite; }
       `}</style>
 
       {/* 23개 카드 그리드 (체크보드 패턴 보존) */}
@@ -98,8 +102,12 @@ export default function PrizeBoard() {
         >
           <div 
             onClick={(e) => e.stopPropagation()} 
-            className="bg-white rounded-3xl p-10 md:p-14 max-w-4xl w-full text-center shadow-2xl relative cursor-default border-3 border-[#fdab23]"
+            className="prize-pop bg-white rounded-3xl p-10 md:p-14 max-w-4xl w-full text-center shadow-2xl relative cursor-default border-3 border-[#fdab23]"
           >
+            <span className="sparkle absolute top-5 left-7 text-4xl select-none">✨</span>
+            <span className="sparkle absolute top-5 right-16 text-3xl select-none" style={{ animationDelay: '0.3s' }}>✨</span>
+            <span className="sparkle absolute bottom-5 left-7 text-3xl select-none" style={{ animationDelay: '0.6s' }}>✨</span>
+            <span className="sparkle absolute bottom-5 right-7 text-4xl select-none" style={{ animationDelay: '0.15s' }}>✨</span>
             <button 
               onClick={() => setZoomedIndex(null)}
               className="absolute top-6 right-6 text-gray-400 hover:text-gray-700 p-2 rounded-full transition-all"
