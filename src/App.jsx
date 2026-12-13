@@ -212,7 +212,7 @@ export default function App() {
 
           <div className="pl-1 flex items-center gap-2">
             {activeTab === 'sentence' && (
-              <span className="bg-[#cb000b] text-white font-black px-5 py-1.5 rounded-xl text-base shadow-sm inline-block">
+              <span className="bg-[#076327] text-white font-black px-5 py-1.5 rounded-xl text-base shadow-sm inline-block">
                 문제 {sentenceIndex + 1} / {SENTENCE_QUIZZES.length}
               </span>
             )}
@@ -224,7 +224,7 @@ export default function App() {
           {activeTab !== 'prizes' && (activeTab === 'sentence' ? sentenceIndex >= 0 : imageIndex >= 0) && (
             <button
               onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'a' }))}
-              className="px-4 py-2 rounded-2xl text-sm font-black shadow-sm border bg-[#cb000b] hover:bg-[#fa4134] text-white border-[#cb000b] transition-all flex items-center gap-1.5"
+              className="px-4 py-2 rounded-2xl text-sm font-black shadow-sm border bg-white hover:bg-[#feefde] text-[#cb000b] border-[#fdab23] transition-all flex items-center gap-1.5"
               title="정답 공개 (단축키: A)"
             >
               <Eye className="w-4 h-4" /> 정답
