@@ -288,7 +288,7 @@ export default function App() {
       </header>
 
       {/* 중앙 메인 송출 뷰 (z-10 제거하여 팝업이 전체 화면을 덮도록 설정) */}
-      <main className="relative w-full max-w-[1720px] mx-auto px-6 pt-0 lg:pt-12 pb-4 flex-grow flex flex-col justify-center items-center">
+      <main className="relative w-full max-w-[1720px] mx-auto px-6 pt-0 lg:pt-12 pb-4 flex-grow flex flex-col justify-start lg:justify-center items-center">
         {activeTab === 'sentence' && <SentenceQuiz index={sentenceIndex} setIndex={setSentenceIndex} />}
         {activeTab === 'image' && <ImageQuiz index={imageIndex} setIndex={setImageIndex} />}
         {activeTab === 'prizes' && <PrizeBoard key={prizeResetKey} />}
