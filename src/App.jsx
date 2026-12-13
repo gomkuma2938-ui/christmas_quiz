@@ -210,7 +210,7 @@ export default function App() {
             </button>
           </nav>
 
-          <div className="pl-1">
+          <div className="pl-1 flex items-center gap-2">
             {activeTab === 'sentence' && (
               <span className="bg-[#cb000b] text-white font-black px-5 py-1.5 rounded-xl text-base shadow-sm inline-block">
                 문제 {sentenceIndex + 1} / {SENTENCE_QUIZZES.length}
@@ -221,10 +221,6 @@ export default function App() {
                 문제 {imageIndex + 1} / {IMAGE_QUIZZES.length}
               </span>
             )}
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2">
           {activeTab !== 'prizes' && (activeTab === 'sentence' ? sentenceIndex >= 0 : imageIndex >= 0) && (
             <button
               onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'a' }))}
@@ -234,6 +230,10 @@ export default function App() {
               <Eye className="w-4 h-4" /> 정답
             </button>
           )}
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2">
           <button
             onClick={() => setShowRemoteModal(true)}
             className={`px-3.5 py-2 rounded-2xl text-xs font-black shadow-sm border transition-all flex items-center gap-1.5 ${

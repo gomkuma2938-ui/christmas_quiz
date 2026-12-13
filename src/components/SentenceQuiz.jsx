@@ -16,7 +16,7 @@ function renderLine(line) {
 function LineCard({ lines, fontSize, badge }) {
   return (
     <div className="relative flex-1 bg-white/95 backdrop-blur-md rounded-3xl px-6 py-6 shadow-2xl border border-[#fdc879] flex flex-col justify-center items-center text-center overflow-hidden">
-      <span className="absolute top-6 left-7 px-7 py-2.5 rounded-full bg-[#cb000b] text-white text-4xl font-black flex items-center justify-center shadow-md">{badge}번</span>
+      <span className="absolute top-6 left-7 w-20 h-20 rounded-full bg-[#cb000b] text-white text-5xl font-black flex items-center justify-center shadow-md">{badge}</span>
       <div className="font-black text-gray-800 break-keep" style={{ fontSize, lineHeight: 1.45 }}>
         {lines.map((line, i) => (
           <div key={i}>{renderLine(line)}</div>
