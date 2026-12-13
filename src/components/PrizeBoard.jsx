@@ -47,7 +47,7 @@ export default function PrizeBoard() {
   }, []);
 
   return (
-    <div className="flex flex-col justify-center items-center w-full max-w-[1320px] mx-auto select-none">
+    <div className="flex flex-col justify-center items-center w-full h-full max-w-[1320px] mx-auto select-none">
       <style>{`
         .perspective-1000 { perspective: 1000px; }
         .transform-style-3d { transform-style: preserve-3d; }
