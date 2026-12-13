@@ -76,6 +76,8 @@ export default function MobileRemote() {
         iceServers: [
           { urls: 'stun:stun.l.google.com:19302' },
           { urls: 'turn:0.peerjs.com:3478', username: 'peerjs', credential: 'peerjsp' },
+          { urls: 'turn:openrelay.metered.ca:80', username: 'openrelayproject', credential: 'openrelayproject' },
+          { urls: 'turn:openrelay.metered.ca:443', username: 'openrelayproject', credential: 'openrelayproject' },
         ],
       },
     });
@@ -103,6 +105,8 @@ export default function MobileRemote() {
       conn.on('data', (data) => {
         if (currentAttemptId !== attemptIdRef.current) return;
         if (data.type === 'SYNC') {
+          setIsConnected(true);
+          setIsConnecting(false);
           setGameState((prev) => ({
             ...prev,
             ...data.payload,
