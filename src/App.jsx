@@ -186,9 +186,10 @@ export default function App() {
   const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(remoteUrl)}`;
 
   return (
-    <div 
-      className="h-dvh overflow-hidden text-gray-800 flex flex-col font-sans bg-cover bg-center bg-no-repeat relative selection:bg-[#cb000b] selection:text-white"
-      style={{ backgroundColor: '#FFFFFF', backgroundImage: `url(${bgImageUrl})` }}
+    <div className="h-dvh w-full flex items-center justify-center bg-white overflow-hidden">
+    <div
+      className="overflow-hidden text-gray-800 flex flex-col font-sans bg-cover bg-center bg-no-repeat relative selection:bg-[#cb000b] selection:text-white"
+      style={{ width: 'min(100vw, 177.78dvh)', aspectRatio: '16 / 9', backgroundColor: '#FFFFFF', backgroundImage: `url(${bgImageUrl})` }}
     >
       {/* 
         🔥 [버그 해결]: header의 z-30을 제거하여, 
@@ -330,6 +331,7 @@ export default function App() {
         </div>
       )}
 
+    </div>
     </div>
   );
 }
