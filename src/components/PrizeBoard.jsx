@@ -104,10 +104,6 @@ export default function PrizeBoard() {
             onClick={(e) => e.stopPropagation()} 
             className="prize-pop bg-white rounded-3xl p-10 md:p-14 max-w-4xl w-full text-center shadow-2xl relative cursor-default border-3 border-[#fdab23]"
           >
-            <span className="sparkle absolute top-5 left-7 text-4xl select-none">✨</span>
-            <span className="sparkle absolute top-5 right-16 text-3xl select-none" style={{ animationDelay: '0.3s' }}>✨</span>
-            <span className="sparkle absolute bottom-5 left-7 text-3xl select-none" style={{ animationDelay: '0.6s' }}>✨</span>
-            <span className="sparkle absolute bottom-5 right-7 text-4xl select-none" style={{ animationDelay: '0.15s' }}>✨</span>
             <button 
               onClick={() => setZoomedIndex(null)}
               className="absolute top-6 right-6 text-gray-400 hover:text-gray-700 p-2 rounded-full transition-all"
