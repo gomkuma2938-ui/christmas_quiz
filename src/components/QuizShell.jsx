@@ -39,7 +39,7 @@ export default function QuizShell({ index, setIndex, total, answer, children }) 
         <ChevronLeft className="w-10 h-10 md:w-12 md:h-12 stroke-[3]" />
       </button>
 
-      <div className="w-full max-w-[1600px] h-[calc(100dvh-265px)] min-h-[480px] flex items-stretch justify-center gap-6">
+      <div className="w-full max-w-[1600px] h-[min(calc(100dvh-265px),62vw)] min-h-[420px] flex items-stretch justify-center gap-6">
         {children}
       </div>
 
