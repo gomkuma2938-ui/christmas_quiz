@@ -16,11 +16,6 @@ function renderLine(line) {
 export default function SentenceQuiz({ index, setIndex }) {
   const current = SENTENCE_QUIZZES[index];
 
-  // 정답 문장의 글자 수만큼 □를 띄어쓰기 그대로 보여줍니다.
-  const slots = current.a
-    .split('')
-    .map((ch) => (ch === ' ' ? '  ' : '□'))
-    .join('');
 
   return (
     <QuizShell index={index} setIndex={setIndex} total={SENTENCE_QUIZZES.length} answer={current.a}>
@@ -33,12 +28,6 @@ export default function SentenceQuiz({ index, setIndex }) {
         ))}
       </div>
 
-      <div
-        className="mt-5 font-black text-[#076327] tracking-[0.18em]"
-        style={{ fontSize: 'clamp(28px, 4.2vh, 46px)', lineHeight: 1.2 }}
-      >
-        {slots}
-      </div>
     </QuizShell>
   );
 }
