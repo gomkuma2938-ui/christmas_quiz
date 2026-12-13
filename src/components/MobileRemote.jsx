@@ -73,7 +73,10 @@ export default function MobileRemote() {
 
     const currentPeer = new Peer({
       config: {
-        iceServers: [{ urls: 'stun:stun.l.google.com:19302' }],
+        iceServers: [
+          { urls: 'stun:stun.l.google.com:19302' },
+          { urls: 'turn:0.peerjs.com:3478', username: 'peerjs', credential: 'peerjsp' },
+        ],
       },
     });
     peerRef.current = currentPeer;

@@ -82,7 +82,12 @@ export default function App() {
 
   useEffect(() => {
     const peer = new Peer(`church-quiz-${roomPin}`, {
-      config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] },
+      config: {
+        iceServers: [
+          { urls: 'stun:stun.l.google.com:19302' },
+          { urls: 'turn:0.peerjs.com:3478', username: 'peerjs', credential: 'peerjsp' },
+        ],
+      },
     });
     peerRef.current = peer;
 
