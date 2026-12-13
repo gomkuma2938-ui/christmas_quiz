@@ -15,7 +15,7 @@ export const SENTENCE_QUIZZES = [
       "사무엘○",
       "효○손",
     ],
-    split: 4,
+    split: 3,
     a: "부모를 공경하자",
   },
 ];
