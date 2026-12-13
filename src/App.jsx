@@ -28,6 +28,21 @@ export default function App() {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [prizeResetKey, setPrizeResetKey] = useState(0);
 
+  // 배경 그림(1920x1080)에서 배너 아래쪽은 155px 지점입니다.
+  // 화면 크기에 따라 그림이 늘어나는 비율을 계산해 카드 위쪽 위치를 맞춥니다.
+  const calcCardTop = () => {
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const scale = Math.max(vw / 1920, vh / 1080);
+    const offsetY = (vh - 1080 * scale) / 2;
+    return Math.round(offsetY + 155 * scale + 24);
+  };
+  const [cardTop, setCardTop] = useState(calcCardTop);
+  useEffect(() => {
+    const onResize = () => setCardTop(calcCardTop());
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
   const [sentenceIndex, setSentenceIndex] = useState(-1);
   const [imageIndex, setImageIndex] = useState(-1);
 
@@ -187,14 +202,14 @@ export default function App() {
 
   return (
     <div
-      className="min-h-screen text-gray-800 flex flex-col font-sans bg-cover bg-center bg-no-repeat relative selection:bg-[#cb000b] selection:text-white"
+      className="h-dvh overflow-hidden text-gray-800 flex flex-col font-sans bg-cover bg-center bg-no-repeat relative selection:bg-[#cb000b] selection:text-white"
       style={{ backgroundColor: '#FFFFFF', backgroundImage: `url(${bgImageUrl})` }}
     >
       {/* 
         🔥 [버그 해결]: header의 z-30을 제거하여, 
         본문에서 팝업이 뜰 때 상단 바까지 완벽하게 어두운 오버레이 아래로 가려지도록 수정
       */}
-      <header className="relative w-full px-8 py-4 flex justify-between items-start select-none">
+      <header className="absolute top-0 left-0 right-0 z-20 w-full px-8 py-4 flex justify-between items-start select-none">
         <div className="flex flex-col items-start gap-2.5">
           <nav className="flex items-center gap-1.5 bg-white/95 backdrop-blur-md p-1.5 rounded-2xl shadow-sm border border-[#fdc879]">
             <button
@@ -288,7 +303,7 @@ export default function App() {
       </header>
 
       {/* 중앙 메인 송출 뷰 (z-10 제거하여 팝업이 전체 화면을 덮도록 설정) */}
-      <main className="relative w-full max-w-[1720px] mx-auto px-6 pt-12 pb-4 flex-grow flex flex-col justify-center items-center">
+      <main className="relative w-full max-w-[1720px] mx-auto px-6 pb-6 flex-1 min-h-0 flex flex-col items-center" style={{ paddingTop: cardTop }}>
         {activeTab === 'sentence' && <SentenceQuiz index={sentenceIndex} setIndex={setSentenceIndex} />}
         {activeTab === 'image' && <ImageQuiz index={imageIndex} setIndex={setImageIndex} />}
         {activeTab === 'prizes' && <PrizeBoard key={prizeResetKey} />}
