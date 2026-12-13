@@ -194,7 +194,7 @@ export default function App() {
         🔥 [버그 해결]: header의 z-30을 제거하여, 
         본문에서 팝업이 뜰 때 상단 바까지 완벽하게 어두운 오버레이 아래로 가려지도록 수정
       */}
-      <header className="relative w-full px-8 py-4 flex justify-between items-start select-none">
+      <header className="relative w-full px-8 py-2 flex justify-between items-start select-none">
         <div className="flex flex-col items-start gap-2.5">
           <nav className="flex items-center gap-1.5 bg-white/95 backdrop-blur-md p-1.5 rounded-2xl shadow-sm border border-[#fdc879]">
             <button
@@ -288,7 +288,7 @@ export default function App() {
       </header>
 
       {/* 중앙 메인 송출 뷰 (z-10 제거하여 팝업이 전체 화면을 덮도록 설정) */}
-      <main className="relative w-full max-w-[1720px] mx-auto px-6 pt-12 pb-4 flex-grow flex flex-col justify-center items-center">
+      <main className="relative w-full max-w-[1720px] mx-auto px-6 pt-0 pb-4 flex-grow flex flex-col justify-center items-center">
         {activeTab === 'sentence' && <SentenceQuiz index={sentenceIndex} setIndex={setSentenceIndex} />}
         {activeTab === 'image' && <ImageQuiz index={imageIndex} setIndex={setImageIndex} />}
         {activeTab === 'prizes' && <PrizeBoard key={prizeResetKey} />}
