@@ -106,7 +106,21 @@ export const SENTENCE_QUIZZES = [
 
 // 이미지 연상 퀴즈: 이미지는 public/images 폴더에 넣습니다.
 export const IMAGE_QUIZZES = [
-  { id: 1, image: `${BASE}images/quiz_01.jpg`, a: "오순절" },
+  { id: 1, image: `${BASE}images/quiz_01.jpg`, a: "에서" },
+  { id: 2, image: `${BASE}images/quiz_02.jpg`, a: "유월절" },
+  { id: 3, image: `${BASE}images/quiz_03.jpg`, a: "세례요한" },
+  { id: 4, image: `${BASE}images/quiz_04.jpg`, a: "호산나" },
+  { id: 5, image: `${BASE}images/quiz_05.jpg`, a: "희년" },
+  { id: 6, image: `${BASE}images/quiz_06.jpg`, a: "모세" },
+  { id: 7, image: `${BASE}images/quiz_07.jpg`, a: "오순절" },
+  { id: 8, image: `${BASE}images/quiz_08.jpg`, a: "십일조" },
+  { id: 9, image: `${BASE}images/quiz_09.jpg`, a: "엘리야" },
+  { id: 10, image: `${BASE}images/quiz_10.jpg`, a: "십계명" },
+  { id: 11, image: `${BASE}images/quiz_11.jpg`, a: "룻" },
+  { id: 12, image: `${BASE}images/quiz_12.jpg`, a: "여리고성" },
+  { id: 13, image: `${BASE}images/quiz_13.jpg`, a: "에덴동산" },
+  { id: 14, image: `${BASE}images/quiz_14.jpg`, a: "나실인" },
+  { id: 15, image: `${BASE}images/quiz_15.jpg`, a: "벧엘" },
 ];
 
 export const INITIAL_PRIZES = [
