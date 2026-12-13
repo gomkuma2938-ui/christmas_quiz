@@ -2,12 +2,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Volume2, VolumeX, Music, SkipForward } from 'lucide-react';
 
-export default function BgmPlayer({ isMuted, setIsMuted, volume, setVolume, isQuizPlaying }) {
+export default function BgmPlayer({ isMuted, setIsMuted, volume, setVolume }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
   const audioRef = useRef(null);
   
-  const wasPlayingBeforeQuizRef = useRef(false);
 
   const playlist = [
     'audio/bgm1.mp3',
@@ -79,12 +78,10 @@ export default function BgmPlayer({ isMuted, setIsMuted, volume, setVolume, isQu
     if (isPlaying) {
       audioRef.current.pause();
       setIsPlaying(false);
-      wasPlayingBeforeQuizRef.current = false;
     } else {
       audioRef.current.volume = isMuted ? 0 : volume / 100;
       audioRef.current.play().then(() => {
         setIsPlaying(true);
-        wasPlayingBeforeQuizRef.current = true;
       }).catch(err => {
         console.warn("재생 실패", err);
       });
@@ -98,24 +95,6 @@ export default function BgmPlayer({ isMuted, setIsMuted, volume, setVolume, isQu
     setCurrentTrackIndex((prevIndex) => (prevIndex + 1) % playlist.length);
   };
 
-  useEffect(() => {
-    if (!audioRef.current) return;
-
-    if (isQuizPlaying) {
-      if (isPlaying) {
-        wasPlayingBeforeQuizRef.current = true;
-        audioRef.current.pause();
-        setIsPlaying(false);
-      }
-    } else {
-      if (wasPlayingBeforeQuizRef.current) {
-        wasPlayingBeforeQuizRef.current = false;
-        audioRef.current.play().then(() => {
-          setIsPlaying(true);
-        }).catch(() => {});
-      }
-    }
-  }, [isQuizPlaying]);
 
   return (
     <div className="flex items-center gap-2.5 bg-white/95 border border-[#fdc879] px-4 py-2 rounded-2xl shadow-sm text-gray-800">

@@ -1,18 +1,17 @@
 // src/components/MobileRemote.jsx
 import React, { useState, useEffect, useRef } from 'react';
 import Peer from 'peerjs';
-import { Play, Pause, RotateCcw, HelpCircle, Eye, X, Smartphone, RefreshCw, Music, SkipForward, Volume2, VolumeX } from 'lucide-react';
-import { NONSENSE_QUIZZES, DUAL_AUDIO_QUIZZES } from '../data/quizData';
+import { Eye, X, Smartphone, RefreshCw, Music, SkipForward, Volume2, VolumeX } from 'lucide-react';
+import { SENTENCE_QUIZZES, IMAGE_QUIZZES } from '../data/quizData';
 
 export default function MobileRemote() {
   const [pin, setPin] = useState('4259');
   const [isConnected, setIsConnected] = useState(false);
   const [isConnecting, setIsConnecting] = useState(false);
   const [gameState, setGameState] = useState({
-    activeTab: 'nonsense',
-    nonsenseIndex: 0,
-    audioIndex: 0,
-    isQuizPlaying: false,
+    activeTab: 'sentence',
+    sentenceIndex: 0,
+    imageIndex: 0,
     openedCards: {},
     isMuted: false,
     volume: 40,
@@ -25,8 +24,8 @@ export default function MobileRemote() {
   const attemptIdRef = useRef(0);
 
   const TABS = [
-    { id: 'nonsense', name: '그림 넌센스', count: NONSENSE_QUIZZES.length },
-    { id: 'audio', name: '찬양 동시듣기', count: DUAL_AUDIO_QUIZZES.length },
+    { id: 'sentence', name: '문장 완성', count: SENTENCE_QUIZZES.length },
+    { id: 'image', name: '이미지 퀴즈', count: IMAGE_QUIZZES.length },
     { id: 'prizes', name: '선물 뽑기판', count: 23 },
   ];
 
@@ -215,9 +214,9 @@ export default function MobileRemote() {
     );
   }
 
-  const { activeTab, nonsenseIndex, audioIndex, isQuizPlaying, openedCards = {}, isMuted, volume, isBgmPlaying } = gameState;
-  const currentNonsense = NONSENSE_QUIZZES[nonsenseIndex] || NONSENSE_QUIZZES[0];
-  const currentAudio = DUAL_AUDIO_QUIZZES[audioIndex] || DUAL_AUDIO_QUIZZES[0];
+  const { activeTab, sentenceIndex, imageIndex, openedCards = {}, isMuted, volume, isBgmPlaying } = gameState;
+  const currentSentence = SENTENCE_QUIZZES[sentenceIndex] || SENTENCE_QUIZZES[0];
+  const currentImage = IMAGE_QUIZZES[imageIndex] || IMAGE_QUIZZES[0];
 
   return (
     <div className="h-[100dvh] max-h-[100dvh] bg-[#fdf4e8] flex flex-col justify-between p-3 select-none font-sans text-gray-800 overflow-hidden">
@@ -303,12 +302,12 @@ export default function MobileRemote() {
       {/* 중앙: 번호판 및 정답 */}
       <div className="flex-1 min-h-0 flex flex-col justify-center my-1 overflow-y-auto px-1">
         
-        {/* 1. 넌센스 탭 */}
-        {activeTab === 'nonsense' && (
+        {/* 1. 문장 완성 탭 */}
+        {activeTab === 'sentence' && (
           <div className="space-y-2.5">
             <div className="grid grid-cols-4 gap-2 max-w-sm mx-auto w-full">
-              {Array.from({ length: NONSENSE_QUIZZES.length }, (_, i) => {
-                const isCurrent = nonsenseIndex === i;
+              {Array.from({ length: SENTENCE_QUIZZES.length }, (_, i) => {
+                const isCurrent = sentenceIndex === i;
                 return (
                   <button
                     key={i}
@@ -327,18 +326,18 @@ export default function MobileRemote() {
 
             <div className="bg-[#cb000b] text-white py-3.5 px-3 rounded-2xl shadow-md text-center border-2 border-yellow-300 max-w-sm mx-auto w-full">
               <div className="text-3xl md:text-4xl font-black text-yellow-300 drop-shadow-sm leading-tight break-keep">
-                {currentNonsense.a}
+                {currentSentence.a}
               </div>
             </div>
           </div>
         )}
 
-        {/* 2. 찬양 탭 */}
-        {activeTab === 'audio' && (
+        {/* 2. 이미지 퀴즈 탭 */}
+        {activeTab === 'image' && (
           <div className="space-y-2.5">
             <div className="grid grid-cols-3 gap-2.5 max-w-xs mx-auto w-full">
-              {Array.from({ length: DUAL_AUDIO_QUIZZES.length }, (_, i) => {
-                const isCurrent = audioIndex === i;
+              {Array.from({ length: IMAGE_QUIZZES.length }, (_, i) => {
+                const isCurrent = imageIndex === i;
                 return (
                   <button
                     key={i}
@@ -355,12 +354,9 @@ export default function MobileRemote() {
               })}
             </div>
 
-            <div className="bg-[#076327] text-white py-3 px-3 rounded-2xl shadow-md text-center border-2 border-yellow-300 max-w-xs mx-auto w-full space-y-1">
-              <div className="text-lg md:text-xl font-black text-yellow-300 leading-snug break-keep">
-                A: {currentAudio.songA.title}
-              </div>
-              <div className="text-lg md:text-xl font-black text-white leading-snug break-keep">
-                B: {currentAudio.songB.title}
+            <div className="bg-[#076327] text-white py-3.5 px-3 rounded-2xl shadow-md text-center border-2 border-yellow-300 max-w-sm mx-auto w-full">
+              <div className="text-3xl md:text-4xl font-black text-yellow-300 drop-shadow-sm leading-tight break-keep">
+                {currentImage.a}
               </div>
             </div>
           </div>
@@ -393,42 +389,13 @@ export default function MobileRemote() {
 
       {/* 하단 컨트롤러 */}
       <div className="flex-shrink-0 space-y-1.5 pt-1 pb-1">
-        {activeTab === 'audio' && (
-          <div className="grid grid-cols-4 gap-1.5">
-            <button
-              onClick={() => sendAction(isQuizPlaying ? 'PAUSE_AUDIO' : 'PLAY_AUDIO')}
-              className={`col-span-3 py-3 rounded-2xl text-base font-black text-white shadow-md flex items-center justify-center gap-2 active:scale-95 ${
-                isQuizPlaying ? 'bg-[#fa4134] animate-pulse' : 'bg-[#cb000b]'
-              }`}
-            >
-              {isQuizPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5" />}
-              {isQuizPlaying ? '일시정지' : '두 곡 재생 🎶'}
-            </button>
-            <button
-              onClick={() => sendAction('RESTART_AUDIO')}
-              className="py-3 bg-[#feefde] text-[#cb000b] border border-[#fdc879] rounded-2xl flex items-center justify-center shadow-md active:scale-95"
-            >
-              <RotateCcw className="w-5 h-5" />
-            </button>
-          </div>
-        )}
-
         {activeTab !== 'prizes' && (
-          <div className="grid grid-cols-2 gap-1.5">
-            <button
-              onClick={() => sendAction('TOGGLE_HINT')}
-              className="py-3 bg-[#fdab23] text-white text-sm font-black rounded-2xl shadow-md flex items-center justify-center gap-1.5 active:scale-95"
-            >
-              <HelpCircle className="w-4 h-4" /> 힌트 열기/닫기
-            </button>
-
-            <button
-              onClick={() => sendAction('TOGGLE_ANSWER')}
-              className="py-3 bg-[#cb000b] text-white text-sm font-black rounded-2xl shadow-md flex items-center justify-center gap-1.5 active:scale-95"
-            >
-              <Eye className="w-4 h-4" /> 정답 열기/닫기
-            </button>
-          </div>
+          <button
+            onClick={() => sendAction('TOGGLE_ANSWER')}
+            className="w-full py-3.5 bg-[#cb000b] text-white text-base font-black rounded-2xl shadow-md flex items-center justify-center gap-1.5 active:scale-95"
+          >
+            <Eye className="w-5 h-5" /> 정답 열기/닫기
+          </button>
         )}
 
         {activeTab === 'prizes' && (

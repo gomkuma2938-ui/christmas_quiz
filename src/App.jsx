@@ -1,13 +1,13 @@
 // src/App.jsx
 import React, { useState, useEffect, useRef } from 'react';
 import Peer from 'peerjs';
-import { Image as ImageIcon, Music, Gift, Maximize, Minimize, RotateCcw, Smartphone, X } from 'lucide-react';
+import { Image as ImageIcon, Type, Gift, Maximize, Minimize, RotateCcw, Smartphone, X, Eye } from 'lucide-react';
 import BgmPlayer from './components/BgmPlayer';
-import ImageNonsenseQuiz from './components/ImageNonsenseQuiz';
-import DualAudioQuiz from './components/DualAudioQuiz';
+import SentenceQuiz from './components/SentenceQuiz';
+import ImageQuiz from './components/ImageQuiz';
 import PrizeBoard from './components/PrizeBoard';
 import MobileRemote from './components/MobileRemote';
-import { NONSENSE_QUIZZES, DUAL_AUDIO_QUIZZES } from './data/quizData';
+import { SENTENCE_QUIZZES, IMAGE_QUIZZES } from './data/quizData';
 
 export default function App() {
   const params = new URLSearchParams(window.location.search);
@@ -21,16 +21,15 @@ export default function App() {
     return <MobileRemote />;
   }
 
-  const [activeTab, setActiveTab] = useState('nonsense');
+  const [activeTab, setActiveTab] = useState('sentence');
   const [isMuted, setIsMuted] = useState(false);
   const [volume, setVolume] = useState(40);
   const [isBgmPlaying, setIsBgmPlaying] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [prizeResetKey, setPrizeResetKey] = useState(0);
 
-  const [nonsenseIndex, setNonsenseIndex] = useState(0);
-  const [audioIndex, setAudioIndex] = useState(0);
-  const [isQuizPlaying, setIsQuizPlaying] = useState(false);
+  const [sentenceIndex, setSentenceIndex] = useState(0);
+  const [imageIndex, setImageIndex] = useState(0);
 
   const [openedCards, setOpenedCards] = useState(() => {
     try {
@@ -50,13 +49,13 @@ export default function App() {
 
   // BGM 상태까지 모바일 리모컨으로 실시간 동기화
   const currentStateRef = useRef({ 
-    activeTab, nonsenseIndex, audioIndex, isQuizPlaying, openedCards,
+    activeTab, sentenceIndex, imageIndex, openedCards,
     isMuted, volume, isBgmPlaying 
   });
 
   useEffect(() => {
     currentStateRef.current = { 
-      activeTab, nonsenseIndex, audioIndex, isQuizPlaying, openedCards,
+      activeTab, sentenceIndex, imageIndex, openedCards,
       isMuted, volume, isBgmPlaying 
     };
     connsRef.current.forEach((conn) => {
@@ -64,7 +63,7 @@ export default function App() {
         conn.send({ type: 'SYNC', payload: currentStateRef.current });
       }
     });
-  }, [activeTab, nonsenseIndex, audioIndex, isQuizPlaying, openedCards, isMuted, volume, isBgmPlaying]);
+  }, [activeTab, sentenceIndex, imageIndex, openedCards, isMuted, volume, isBgmPlaying]);
 
   useEffect(() => {
     const handlePrizeUpdate = (e) => setOpenedCards(e.detail);
@@ -104,8 +103,8 @@ export default function App() {
         if (action === 'SET_TAB') setActiveTab(payload);
         if (action === 'SET_INDEX') {
           setActiveTab((tab) => {
-            if (tab === 'nonsense') setNonsenseIndex(payload);
-            if (tab === 'audio') setAudioIndex(payload);
+            if (tab === 'sentence') setSentenceIndex(payload);
+            if (tab === 'image') setImageIndex(payload);
             return tab;
           });
         }
@@ -113,15 +112,7 @@ export default function App() {
           setActiveTab('prizes');
           window.dispatchEvent(new CustomEvent('remote-prize-click', { detail: payload }));
         }
-        if (action === 'TOGGLE_HINT') window.dispatchEvent(new KeyboardEvent('keydown', { key: 'h' }));
         if (action === 'TOGGLE_ANSWER') window.dispatchEvent(new KeyboardEvent('keydown', { key: 'a' }));
-        if (action === 'PLAY_AUDIO') {
-          if (!currentStateRef.current.isQuizPlaying) window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Space' }));
-        }
-        if (action === 'PAUSE_AUDIO') {
-          if (currentStateRef.current.isQuizPlaying) window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Space' }));
-        }
-        if (action === 'RESTART_AUDIO') window.dispatchEvent(new KeyboardEvent('keydown', { key: 'r' }));
         if (action === 'CLOSE_MODAL') window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
         if (action === 'RESET_PRIZES') handleResetPrizeBoard();
 
@@ -187,20 +178,20 @@ export default function App() {
         <div className="flex flex-col items-start gap-2.5">
           <nav className="flex items-center gap-1.5 bg-white/95 backdrop-blur-md p-1.5 rounded-2xl shadow-sm border border-[#fdc879]">
             <button
-              onClick={() => setActiveTab('nonsense')}
+              onClick={() => setActiveTab('sentence')}
               className={`px-5 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-1.5 ${
-                activeTab === 'nonsense' ? 'bg-[#cb000b] text-white shadow-sm' : 'text-gray-600 hover:text-[#cb000b]'
+                activeTab === 'sentence' ? 'bg-[#cb000b] text-white shadow-sm' : 'text-gray-600 hover:text-[#cb000b]'
               }`}
             >
-              <ImageIcon className="w-4 h-4" /> 그림 넌센스
+              <Type className="w-4 h-4" /> 문장 완성
             </button>
             <button
-              onClick={() => setActiveTab('audio')}
+              onClick={() => setActiveTab('image')}
               className={`px-5 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-1.5 ${
-                activeTab === 'audio' ? 'bg-[#cb000b] text-white shadow-sm' : 'text-gray-600 hover:text-[#cb000b]'
+                activeTab === 'image' ? 'bg-[#cb000b] text-white shadow-sm' : 'text-gray-600 hover:text-[#cb000b]'
               }`}
             >
-              <Music className="w-4 h-4" /> 찬양 동시듣기
+              <ImageIcon className="w-4 h-4" /> 이미지 퀴즈
             </button>
             <button
               onClick={() => setActiveTab('prizes')}
@@ -213,20 +204,29 @@ export default function App() {
           </nav>
 
           <div className="pl-1">
-            {activeTab === 'nonsense' && (
+            {activeTab === 'sentence' && (
               <span className="bg-[#cb000b] text-white font-black px-5 py-1.5 rounded-xl text-base shadow-sm inline-block">
-                문제 {nonsenseIndex + 1} / {NONSENSE_QUIZZES.length}
+                문제 {sentenceIndex + 1} / {SENTENCE_QUIZZES.length}
               </span>
             )}
-            {activeTab === 'audio' && (
+            {activeTab === 'image' && (
               <span className="bg-[#076327] text-white font-black px-5 py-1.5 rounded-xl text-base shadow-sm inline-block">
-                음악 퀴즈 {audioIndex + 1} / {DUAL_AUDIO_QUIZZES.length}
+                문제 {imageIndex + 1} / {IMAGE_QUIZZES.length}
               </span>
             )}
           </div>
         </div>
 
         <div className="flex items-center gap-2">
+          {activeTab !== 'prizes' && (
+            <button
+              onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'a' }))}
+              className="px-4 py-2 rounded-2xl text-sm font-black shadow-sm border bg-[#cb000b] hover:bg-[#fa4134] text-white border-[#cb000b] transition-all flex items-center gap-1.5"
+              title="정답 공개 (단축키: A)"
+            >
+              <Eye className="w-4 h-4" /> 정답
+            </button>
+          )}
           <button
             onClick={() => setShowRemoteModal(true)}
             className={`px-3.5 py-2 rounded-2xl text-xs font-black shadow-sm border transition-all flex items-center gap-1.5 ${
@@ -263,15 +263,14 @@ export default function App() {
             setIsMuted={setIsMuted} 
             volume={volume} 
             setVolume={setVolume}
-            isQuizPlaying={isQuizPlaying}
           />
         </div>
       </header>
 
       {/* 중앙 메인 송출 뷰 (z-10 제거하여 팝업이 전체 화면을 덮도록 설정) */}
-      <main className="relative w-full max-w-[1720px] mx-auto px-6 pt-[80px] pb-6 flex-grow flex flex-col justify-center items-center">
-        {activeTab === 'nonsense' && <ImageNonsenseQuiz index={nonsenseIndex} setIndex={setNonsenseIndex} />}
-        {activeTab === 'audio' && <DualAudioQuiz index={audioIndex} setIndex={setAudioIndex} onPlayStateChange={setIsQuizPlaying} />}
+      <main className="relative w-full max-w-[1720px] mx-auto px-6 pt-2 pb-4 flex-grow flex flex-col justify-center items-center">
+        {activeTab === 'sentence' && <SentenceQuiz index={sentenceIndex} setIndex={setSentenceIndex} />}
+        {activeTab === 'image' && <ImageQuiz index={imageIndex} setIndex={setImageIndex} />}
         {activeTab === 'prizes' && <PrizeBoard key={prizeResetKey} />}
       </main>
 

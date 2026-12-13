@@ -1,40 +1,26 @@
 // src/data/quizData.js
 const BASE = import.meta.env.BASE_URL;
 
-export const NONSENSE_QUIZZES = [
-  { id: 1, q: "1. 마리아가 네 명인 지역은?", a: "사마리아", hint: "숫자 4(사) + 마리아", image: `${BASE}images/quiz1.jpg` },
-  { id: 2, q: "2. 교회 사람들이 어이 없을 때 하는 말은?", a: "아멘", hint: "아~ 멘붕! 기도의 마무리는 항상...", image: `${BASE}images/quiz2.jpg` },
-  { id: 3, q: "3. 나무(Tree)를 구매하면?", a: "트리카드", hint: "Tree + Card (결제할 때 쓰는 카드)", image: `${BASE}images/quiz3.jpg` },
-  { id: 4, q: "4. 성도들이 제일 보기 싫어하는 귀는?", a: "마귀", hint: "신앙 생활에서 물리쳐야 할 존재!", image: `${BASE}images/quiz4.jpg` },
-  { id: 5, q: "5. 세계에서 가장 비싼 물은?", a: "해물", hint: "해(Dollar/태양)가 들어간 물", image: `${BASE}images/quiz5.jpg` },
-  { id: 6, q: "6. 주택에 아파트도 줬는데 빌라까지 달라는 성경 인물은?", a: "빌라도", hint: "사도신경 고백에 나오는 총독 (빌라 + 도)", image: `${BASE}images/quiz6.jpg` },
-  { id: 7, q: "7. 교회에서 자주 불리는 개 이름은?", a: "회개", hint: "하나님 앞에 마땅히 해야 하는 이것!", image: `${BASE}images/quiz7.jpg` },
-  { id: 8, q: "8. 세계 최고의 만병통치약은?", a: "구약과 신약", hint: "성경 66권 (구약, 신약)", image: `${BASE}images/quiz8.jpg` }
-];
-
-// 실제 mp3 파일 경로 연결
-export const DUAL_AUDIO_QUIZZES = [
+// 문장 완성 퀴즈: lines의 ○ 자리에 들어갈 음절을 위에서 아래 순서로 모으면 정답 문장이 됩니다.
+export const SENTENCE_QUIZZES = [
   {
     id: 1,
-    title: "동시 재생 퀴즈 #1",
-    hint: "유명한 복음성가 & 어린이 찬양의 조화!",
-    songA: { title: "실로암", artist: "복음성가", src: `${BASE}audio/quiz1_a.mp3` },
-    songB: { title: "돈으로도 못가요 하나님 나라", artist: "어린이 찬양", src: `${BASE}audio/quiz1_b.mp3` }
+    lines: [
+      "○메랑",
+      "메○장",
+      "원수○ 사랑하라",
+      "○중전화",
+      "○비원",
+      "사무엘○",
+      "효○손",
+    ],
+    a: "부모를 공경하자",
   },
-  {
-    id: 2,
-    title: "동시 재생 퀴즈 #2",
-    hint: "축복 송 & 경배 찬양의 만남!",
-    songA: { title: "당신은 사랑받기 위해 태어난 사람", artist: "이민섭 작사/작곡", src: `${BASE}audio/quiz2_a.mp3` },
-    songB: { title: "꽃들도 (마르다 않으리)", artist: "JWorship", src: `${BASE}audio/quiz2_b.mp3` }
-  },
-  {
-    id: 3,
-    title: "동시 재생 퀴즈 #3",
-    hint: "성탄절 필수 찬송가 2곡!",
-    songA: { title: "참 반가운 성도여", artist: "성탄 찬송가", src: `${BASE}audio/quiz3_a.mp3` },
-    songB: { title: "고요한 밤 거룩한 밤", artist: "성탄 찬송가", src: `${BASE}audio/quiz3_b.mp3` }
-  }
+];
+
+// 이미지 연상 퀴즈: 이미지는 public/images 폴더에 넣습니다.
+export const IMAGE_QUIZZES = [
+  { id: 1, image: `${BASE}images/quiz_01.jpg`, a: "오순절" },
 ];
 
 export const INITIAL_PRIZES = [
