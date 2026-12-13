@@ -13,9 +13,10 @@ function renderLine(line) {
   ));
 }
 
-function LineCard({ lines, fontSize }) {
+function LineCard({ lines, fontSize, badge }) {
   return (
-    <div className="flex-1 bg-white/95 backdrop-blur-md rounded-3xl px-6 py-6 shadow-2xl border border-[#fdc879] flex flex-col justify-center items-center text-center overflow-hidden">
+    <div className="relative flex-1 bg-white/95 backdrop-blur-md rounded-3xl px-6 py-6 shadow-2xl border border-[#fdc879] flex flex-col justify-center items-center text-center overflow-hidden">
+      <span className="absolute top-5 left-6 w-12 h-12 rounded-full bg-[#cb000b] text-white text-2xl font-black flex items-center justify-center shadow-sm">{badge}</span>
       <div className="font-black text-gray-800 break-keep" style={{ fontSize, lineHeight: 1.45 }}>
         {lines.map((line, i) => (
           <div key={i}>{renderLine(line)}</div>
@@ -45,8 +46,8 @@ export default function SentenceQuiz({ index, setIndex }) {
 
   return (
     <QuizShell index={index} setIndex={setIndex} total={SENTENCE_QUIZZES.length} answer={current.a}>
-      <LineCard lines={leftLines} fontSize={fontSize} />
-      {rightLines.length > 0 && <LineCard lines={rightLines} fontSize={fontSize} />}
+      <LineCard lines={leftLines} fontSize={fontSize} badge={1} />
+      {rightLines.length > 0 && <LineCard lines={rightLines} fontSize={fontSize} badge={2} />}
     </QuizShell>
   );
 }
