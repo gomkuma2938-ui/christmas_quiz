@@ -43,9 +43,7 @@ export default function SentenceQuiz({ index, setIndex }) {
   const rightLines = current.lines.slice(splitAt);
   const maxRows = Math.max(leftLines.length, rightLines.length);
   const maxLineLength = Math.max(...current.lines.map((line) => line.length));
-  const fontSize = maxRows >= 5
-    ? `clamp(36px, min(calc((100dvh - 340px) / ${maxRows * 1.45}), ${38 / maxLineLength}vw), 140px)`
-    : `clamp(36px, min(${34 / maxRows}vh, ${37 / maxLineLength}vw), 96px)`;
+  const fontSize = `clamp(36px, min(8.5vh, calc((100dvh - 340px) / 7.25), ${37 / maxLineLength}vw), 96px)`;
 
   return (
     <QuizShell index={index} setIndex={setIndex} total={SENTENCE_QUIZZES.length} answer={current.a}>
