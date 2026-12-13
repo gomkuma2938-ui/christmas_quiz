@@ -16,10 +16,10 @@ function renderLine(line) {
 function LineCard({ lines, fontSize, badge }) {
   return (
     <div className="relative flex-1 bg-white/95 backdrop-blur-md rounded-3xl px-6 py-6 shadow-2xl border border-[#fdc879] flex flex-col justify-center items-center text-center overflow-hidden">
-      <span className="absolute top-6 left-7 w-20 h-20 rounded-full bg-[#cb000b] text-white text-5xl font-black flex items-center justify-center shadow-md">{badge}</span>
+      <span className="absolute top-6 left-7 w-14 h-14 text-3xl lg:w-20 lg:h-20 lg:text-5xl rounded-full bg-[#cb000b] text-white font-black flex items-center justify-center shadow-md">{badge}</span>
       <div className="font-black text-gray-800 break-keep" style={{ fontSize, lineHeight: 1.45 }}>
         {lines.map((line, i) => (
-          <div key={i}>{renderLine(line)}</div>
+          <div key={i} className="whitespace-nowrap">{renderLine(line)}</div>
         ))}
       </div>
     </div>
@@ -43,7 +43,7 @@ export default function SentenceQuiz({ index, setIndex }) {
   const rightLines = current.lines.slice(splitAt);
   const maxRows = Math.max(leftLines.length, rightLines.length);
   const maxLineLength = Math.max(...current.lines.map((line) => line.length));
-  const fontSize = `clamp(36px, min(8.5vh, calc((100dvh - 340px) / 7.25), ${37 / maxLineLength}vw), 96px)`;
+  const fontSize = `clamp(28px, min(8.5vh, calc((100dvh - 340px) / 7.25), calc((100vw - 340px) / ${2 * maxLineLength})), 96px)`;
 
   return (
     <QuizShell index={index} setIndex={setIndex} total={SENTENCE_QUIZZES.length} answer={current.a}>

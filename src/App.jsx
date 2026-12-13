@@ -78,6 +78,11 @@ export default function App() {
     };
   }, []);
 
+  // 이미지 퀴즈 그림 15장을 미리 불러와 둡니다.
+  useEffect(() => {
+    IMAGE_QUIZZES.forEach((q) => { const img = new Image(); img.src = q.image; });
+  }, []);
+
   const bgImageUrl = `${import.meta.env.BASE_URL}images/bg.jpg`;
 
   useEffect(() => {
@@ -194,7 +199,7 @@ export default function App() {
           <nav className="flex items-center gap-1.5 bg-white/95 backdrop-blur-md p-1.5 rounded-2xl shadow-sm border border-[#fdc879]">
             <button
               onClick={() => changeTab('sentence')}
-              className={`px-5 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-1.5 ${
+              className={`px-5 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
                 activeTab === 'sentence' ? 'bg-[#cb000b] text-white shadow-sm' : 'text-gray-600 hover:text-[#cb000b]'
               }`}
             >
@@ -202,7 +207,7 @@ export default function App() {
             </button>
             <button
               onClick={() => changeTab('image')}
-              className={`px-5 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-1.5 ${
+              className={`px-5 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
                 activeTab === 'image' ? 'bg-[#cb000b] text-white shadow-sm' : 'text-gray-600 hover:text-[#cb000b]'
               }`}
             >
@@ -210,7 +215,7 @@ export default function App() {
             </button>
             <button
               onClick={() => changeTab('prizes')}
-              className={`px-5 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-1.5 ${
+              className={`px-5 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
                 activeTab === 'prizes' ? 'bg-[#076327] text-white shadow-sm' : 'text-gray-600 hover:text-[#076327]'
               }`}
             >
