@@ -91,11 +91,11 @@ export default function QuizShell({ index, setIndex, total, answer, children }) 
 export function QuizIntro({ title, description }) {
   return (
     <div className="w-full max-w-[1500px] bg-white/95 backdrop-blur-md rounded-3xl px-8 py-6 md:px-10 shadow-2xl border border-[#fdc879] flex flex-col justify-center items-center text-center overflow-hidden">
-      <h2 className="font-black text-[#cb000b] break-keep" style={{ fontSize: 'clamp(56px, 11vh, 120px)', lineHeight: 1.25 }}>
+      <h2 className="font-black text-[#cb000b] break-keep" style={{ fontSize: 'clamp(40px, min(11vh, 6.5vw), 120px)', lineHeight: 1.25 }}>
         {title}
       </h2>
       {description && (
-        <p className="mt-6 font-bold text-gray-600 break-keep" style={{ fontSize: 'clamp(26px, 4vh, 42px)', lineHeight: 1.4 }}>
+        <p className="mt-6 font-bold text-gray-600 break-keep" style={{ fontSize: 'clamp(20px, min(4vh, 2.3vw), 42px)', lineHeight: 1.4 }}>
           {description}
         </p>
       )}
