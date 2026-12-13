@@ -38,6 +38,13 @@ export default function BgmPlayer({ isMuted, setIsMuted, volume, setVolume }) {
     };
   }, [currentTrackIndex]);
 
+  // 다음 곡 미리 불러오기 (곡 사이 끊김 방지)
+  useEffect(() => {
+    const next = new Audio();
+    next.preload = 'auto';
+    next.src = playlist[(currentTrackIndex + 1) % playlist.length];
+  }, [currentTrackIndex]);
+
   // 트랙 변경 시 자동 재생
   useEffect(() => {
     if (isPlaying && audioRef.current) {
