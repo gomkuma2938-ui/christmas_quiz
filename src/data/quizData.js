@@ -1,7 +1,8 @@
 // src/data/quizData.js
 const BASE = import.meta.env.BASE_URL;
 
-// 문장 완성 퀴즈: lines의 ○ 자리에 들어갈 음절을 위에서 아래 순서로 모으면 정답 문장이 됩니다.
+// 문장 완성 퀴즈: lines의 ○ 자리에 들어갈 음절을 왼쪽 카드부터 순서대로 모으면 정답 문장이 됩니다.
+// split은 왼쪽 카드에 들어갈 줄 수로, 문제마다 다르게 정합니다.
 export const SENTENCE_QUIZZES = [
   {
     id: 1,
@@ -14,6 +15,7 @@ export const SENTENCE_QUIZZES = [
       "사무엘○",
       "효○손",
     ],
+    split: 4,
     a: "부모를 공경하자",
   },
 ];

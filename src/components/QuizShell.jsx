@@ -3,30 +3,31 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { ChevronLeft, ChevronRight, X, Sparkles } from 'lucide-react';
 
 // 퀴즈 공통 껍데기: 양옆 화살표, 정답 모달, 키보드 단축키
-// 힌트는 없습니다. 정답 공개는 위쪽 버튼 / 리모컨 / A 키로 합니다.
+// index가 -1이면 0번(퀴즈 이름) 화면입니다. 힌트는 없습니다.
 export default function QuizShell({ index, setIndex, total, answer, children }) {
   const [showAnswer, setShowAnswer] = useState(false);
+  const isIntro = index < 0;
 
   const handleNext = useCallback(() => {
     setShowAnswer(false);
-    setIndex((prev) => (prev + 1) % total);
+    setIndex((prev) => (prev + 1 >= total ? -1 : prev + 1));
   }, [setIndex, total]);
 
   const handlePrev = useCallback(() => {
     setShowAnswer(false);
-    setIndex((prev) => (prev - 1 + total) % total);
+    setIndex((prev) => (prev - 1 < -1 ? total - 1 : prev - 1));
   }, [setIndex, total]);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') setShowAnswer(false);
-      if (e.key === 'a' || e.key === 'A') setShowAnswer((prev) => !prev);
+      if ((e.key === 'a' || e.key === 'A') && !isIntro) setShowAnswer((prev) => !prev);
       if (e.key === 'ArrowLeft' || e.key === 'PageUp') handlePrev();
       if (e.key === 'ArrowRight' || e.key === 'PageDown') handleNext();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [handleNext, handlePrev]);
+  }, [handleNext, handlePrev, isIntro]);
 
   return (
     <div className="w-full flex items-center justify-center gap-5 select-none">
@@ -38,7 +39,7 @@ export default function QuizShell({ index, setIndex, total, answer, children }) 
         <ChevronLeft className="w-10 h-10 md:w-12 md:h-12 stroke-[3]" />
       </button>
 
-      <div className="w-full max-w-[1500px] h-[calc(100dvh-215px)] min-h-[480px] bg-white/95 backdrop-blur-md rounded-3xl px-8 py-6 md:px-10 shadow-2xl border border-[#fdc879] flex flex-col justify-center items-center text-center overflow-hidden">
+      <div className="w-full max-w-[1600px] h-[calc(100dvh-265px)] min-h-[480px] flex items-stretch justify-center gap-6">
         {children}
       </div>
 
@@ -50,7 +51,7 @@ export default function QuizShell({ index, setIndex, total, answer, children }) 
         <ChevronRight className="w-10 h-10 md:w-12 md:h-12 stroke-[3]" />
       </button>
 
-      {showAnswer && (
+      {showAnswer && !isIntro && (
         <div
           onClick={() => setShowAnswer(false)}
           className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-6 animate-fade-in cursor-pointer"
@@ -75,12 +76,28 @@ export default function QuizShell({ index, setIndex, total, answer, children }) 
             </span>
 
             <div className="mt-6 bg-[#fdf4e8] rounded-3xl p-8 md:p-12 border-2 border-[#fdc879] shadow-inner">
-              <p className="text-6xl md:text-8xl lg:text-[110px] font-black text-[#cb000b] drop-shadow-sm leading-tight break-keep">
+              <p className="text-6xl md:text-8xl lg:text-[110px] font-black text-[#cb000b] drop-shadow-sm break-keep whitespace-pre-line" style={{ lineHeight: 1.35 }}>
                 {answer}
               </p>
             </div>
           </div>
         </div>
+      )}
+    </div>
+  );
+}
+
+// 0번 화면: 퀴즈 이름 카드
+export function QuizIntro({ title, description }) {
+  return (
+    <div className="w-full max-w-[1500px] bg-white/95 backdrop-blur-md rounded-3xl px-8 py-6 md:px-10 shadow-2xl border border-[#fdc879] flex flex-col justify-center items-center text-center overflow-hidden">
+      <h2 className="font-black text-[#cb000b] break-keep" style={{ fontSize: 'clamp(56px, 11vh, 120px)', lineHeight: 1.25 }}>
+        {title}
+      </h2>
+      {description && (
+        <p className="mt-6 font-bold text-gray-600 break-keep" style={{ fontSize: 'clamp(26px, 4vh, 42px)', lineHeight: 1.4 }}>
+          {description}
+        </p>
       )}
     </div>
   );

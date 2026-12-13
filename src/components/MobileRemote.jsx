@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Peer from 'peerjs';
 import { Eye, X, Smartphone, RefreshCw, Music, SkipForward, Volume2, VolumeX } from 'lucide-react';
-import { SENTENCE_QUIZZES, IMAGE_QUIZZES } from '../data/quizData';
+import { SENTENCE_QUIZZES, IMAGE_QUIZZES, INITIAL_PRIZES } from '../data/quizData';
 
 export default function MobileRemote() {
   const [pin, setPin] = useState('4259');
@@ -10,8 +10,8 @@ export default function MobileRemote() {
   const [isConnecting, setIsConnecting] = useState(false);
   const [gameState, setGameState] = useState({
     activeTab: 'sentence',
-    sentenceIndex: 0,
-    imageIndex: 0,
+    sentenceIndex: -1,
+    imageIndex: -1,
     openedCards: {},
     isMuted: false,
     volume: 40,
@@ -26,7 +26,7 @@ export default function MobileRemote() {
   const TABS = [
     { id: 'sentence', name: '문장 완성', count: SENTENCE_QUIZZES.length },
     { id: 'image', name: '이미지 퀴즈', count: IMAGE_QUIZZES.length },
-    { id: 'prizes', name: '선물 뽑기판', count: 23 },
+    { id: 'prizes', name: '선물 뽑기판', count: INITIAL_PRIZES.length },
   ];
 
   useEffect(() => {
@@ -215,8 +215,8 @@ export default function MobileRemote() {
   }
 
   const { activeTab, sentenceIndex, imageIndex, openedCards = {}, isMuted, volume, isBgmPlaying } = gameState;
-  const currentSentence = SENTENCE_QUIZZES[sentenceIndex] || SENTENCE_QUIZZES[0];
-  const currentImage = IMAGE_QUIZZES[imageIndex] || IMAGE_QUIZZES[0];
+  const currentSentence = SENTENCE_QUIZZES[sentenceIndex];
+  const currentImage = IMAGE_QUIZZES[imageIndex];
 
   return (
     <div className="h-[100dvh] max-h-[100dvh] bg-[#fdf4e8] flex flex-col justify-between p-3 select-none font-sans text-gray-800 overflow-hidden">
@@ -326,7 +326,7 @@ export default function MobileRemote() {
 
             <div className="bg-[#cb000b] text-white py-3.5 px-3 rounded-2xl shadow-md text-center border-2 border-yellow-300 max-w-sm mx-auto w-full">
               <div className="text-3xl md:text-4xl font-black text-yellow-300 drop-shadow-sm leading-tight break-keep">
-                {currentSentence.a}
+                {currentSentence ? currentSentence.a : '문장 완성 퀴즈'}
               </div>
             </div>
           </div>
@@ -356,7 +356,7 @@ export default function MobileRemote() {
 
             <div className="bg-[#076327] text-white py-3.5 px-3 rounded-2xl shadow-md text-center border-2 border-yellow-300 max-w-sm mx-auto w-full">
               <div className="text-3xl md:text-4xl font-black text-yellow-300 drop-shadow-sm leading-tight break-keep">
-                {currentImage.a}
+                {currentImage ? currentImage.a : '이미지 퀴즈'}
               </div>
             </div>
           </div>
@@ -366,7 +366,7 @@ export default function MobileRemote() {
         {activeTab === 'prizes' && (
           <div className="space-y-1">
             <div className="grid grid-cols-5 gap-2 max-w-sm mx-auto w-full">
-              {Array.from({ length: 23 }, (_, i) => {
+              {Array.from({ length: INITIAL_PRIZES.length }, (_, i) => {
                 const isOpened = Boolean(openedCards && openedCards[i]);
                 return (
                   <button

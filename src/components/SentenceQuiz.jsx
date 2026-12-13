@@ -1,6 +1,6 @@
 // src/components/SentenceQuiz.jsx
 import React from 'react';
-import QuizShell from './QuizShell';
+import QuizShell, { QuizIntro } from './QuizShell';
 import { SENTENCE_QUIZZES } from '../data/quizData';
 
 // ○ 부분만 색으로 강조해서 보여줍니다.
@@ -13,21 +13,40 @@ function renderLine(line) {
   ));
 }
 
-export default function SentenceQuiz({ index, setIndex }) {
-  const current = SENTENCE_QUIZZES[index];
-
-
+function LineCard({ lines, fontSize }) {
   return (
-    <QuizShell index={index} setIndex={setIndex} total={SENTENCE_QUIZZES.length} answer={current.a}>
-      <div
-        className="font-black text-gray-800 break-keep"
-        style={{ fontSize: 'clamp(40px, 6.4vh, 70px)', lineHeight: 1.38 }}
-      >
-        {current.lines.map((line, i) => (
+    <div className="flex-1 bg-white/95 backdrop-blur-md rounded-3xl px-6 py-6 shadow-2xl border border-[#fdc879] flex flex-col justify-center items-center text-center overflow-hidden">
+      <div className="font-black text-gray-800 break-keep" style={{ fontSize, lineHeight: 1.45 }}>
+        {lines.map((line, i) => (
           <div key={i}>{renderLine(line)}</div>
         ))}
       </div>
+    </div>
+  );
+}
 
+export default function SentenceQuiz({ index, setIndex }) {
+  const current = SENTENCE_QUIZZES[index];
+
+  if (!current) {
+    return (
+      <QuizShell index={index} setIndex={setIndex} total={SENTENCE_QUIZZES.length} answer="">
+        <QuizIntro title="문장 완성 퀴즈" description="○에 들어갈 음절을 모아 문장을 완성하세요" />
+      </QuizShell>
+    );
+  }
+
+  // 분리 기준은 문제마다 다릅니다. split이 없으면 절반으로 나눕니다.
+  const splitAt = current.split ?? Math.ceil(current.lines.length / 2);
+  const leftLines = current.lines.slice(0, splitAt);
+  const rightLines = current.lines.slice(splitAt);
+  const maxRows = Math.max(leftLines.length, rightLines.length);
+  const fontSize = `clamp(36px, min(${34 / maxRows}vh, 4.6vw), 96px)`;
+
+  return (
+    <QuizShell index={index} setIndex={setIndex} total={SENTENCE_QUIZZES.length} answer={current.a}>
+      <LineCard lines={leftLines} fontSize={fontSize} />
+      {rightLines.length > 0 && <LineCard lines={rightLines} fontSize={fontSize} />}
     </QuizShell>
   );
 }

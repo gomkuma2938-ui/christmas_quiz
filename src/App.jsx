@@ -28,8 +28,8 @@ export default function App() {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [prizeResetKey, setPrizeResetKey] = useState(0);
 
-  const [sentenceIndex, setSentenceIndex] = useState(0);
-  const [imageIndex, setImageIndex] = useState(0);
+  const [sentenceIndex, setSentenceIndex] = useState(-1);
+  const [imageIndex, setImageIndex] = useState(-1);
 
   const [openedCards, setOpenedCards] = useState(() => {
     try {
@@ -100,7 +100,7 @@ export default function App() {
       conn.on('data', (data) => {
         const { action, payload } = data;
 
-        if (action === 'SET_TAB') setActiveTab(payload);
+        if (action === 'SET_TAB') changeTab(payload);
         if (action === 'SET_INDEX') {
           setActiveTab((tab) => {
             if (tab === 'sentence') setSentenceIndex(payload);
@@ -131,6 +131,13 @@ export default function App() {
 
     return () => peer.destroy();
   }, [roomPin]);
+
+  // 탭을 옮기면 무조건 0번(퀴즈 이름) 화면부터 보여줍니다.
+  const changeTab = (tab) => {
+    setActiveTab(tab);
+    if (tab === 'sentence') setSentenceIndex(-1);
+    if (tab === 'image') setImageIndex(-1);
+  };
 
   const toggleFullscreen = () => {
     if (!document.fullscreenElement) {
@@ -178,7 +185,7 @@ export default function App() {
         <div className="flex flex-col items-start gap-2.5">
           <nav className="flex items-center gap-1.5 bg-white/95 backdrop-blur-md p-1.5 rounded-2xl shadow-sm border border-[#fdc879]">
             <button
-              onClick={() => setActiveTab('sentence')}
+              onClick={() => changeTab('sentence')}
               className={`px-5 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-1.5 ${
                 activeTab === 'sentence' ? 'bg-[#cb000b] text-white shadow-sm' : 'text-gray-600 hover:text-[#cb000b]'
               }`}
@@ -186,7 +193,7 @@ export default function App() {
               <Type className="w-4 h-4" /> 문장 완성
             </button>
             <button
-              onClick={() => setActiveTab('image')}
+              onClick={() => changeTab('image')}
               className={`px-5 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-1.5 ${
                 activeTab === 'image' ? 'bg-[#cb000b] text-white shadow-sm' : 'text-gray-600 hover:text-[#cb000b]'
               }`}
@@ -194,7 +201,7 @@ export default function App() {
               <ImageIcon className="w-4 h-4" /> 이미지 퀴즈
             </button>
             <button
-              onClick={() => setActiveTab('prizes')}
+              onClick={() => changeTab('prizes')}
               className={`px-5 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-1.5 ${
                 activeTab === 'prizes' ? 'bg-[#076327] text-white shadow-sm' : 'text-gray-600 hover:text-[#076327]'
               }`}
@@ -218,7 +225,7 @@ export default function App() {
         </div>
 
         <div className="flex items-center gap-2">
-          {activeTab !== 'prizes' && (
+          {activeTab !== 'prizes' && (activeTab === 'sentence' ? sentenceIndex >= 0 : imageIndex >= 0) && (
             <button
               onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'a' }))}
               className="px-4 py-2 rounded-2xl text-sm font-black shadow-sm border bg-[#cb000b] hover:bg-[#fa4134] text-white border-[#cb000b] transition-all flex items-center gap-1.5"
@@ -268,7 +275,7 @@ export default function App() {
       </header>
 
       {/* 중앙 메인 송출 뷰 (z-10 제거하여 팝업이 전체 화면을 덮도록 설정) */}
-      <main className="relative w-full max-w-[1720px] mx-auto px-6 pt-2 pb-4 flex-grow flex flex-col justify-center items-center">
+      <main className="relative w-full max-w-[1720px] mx-auto px-6 pt-12 pb-4 flex-grow flex flex-col justify-center items-center">
         {activeTab === 'sentence' && <SentenceQuiz index={sentenceIndex} setIndex={setSentenceIndex} />}
         {activeTab === 'image' && <ImageQuiz index={imageIndex} setIndex={setImageIndex} />}
         {activeTab === 'prizes' && <PrizeBoard key={prizeResetKey} />}
@@ -310,9 +317,6 @@ export default function App() {
         </div>
       )}
 
-      <footer className="relative py-1 text-center text-xs text-[#cb000b]/70 font-semibold select-none">
-        🎄 성탄 축하 레크리에이션
-      </footer>
     </div>
   );
 }
