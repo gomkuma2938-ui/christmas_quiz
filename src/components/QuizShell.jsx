@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight, X, Sparkles } from 'lucide-react';
 
 // 퀴즈 공통 껍데기: 양옆 화살표, 정답 모달, 키보드 단축키
 // index가 -1이면 0번(퀴즈 이름) 화면입니다. 힌트는 없습니다.
-export default function QuizShell({ index, setIndex, total, answer, children }) {
+export default function QuizShell({ index, setIndex, total, answer, inlineAnswer = false, children }) {
   const [showAnswer, setShowAnswer] = useState(false);
   const isIntro = index < 0;
 
@@ -39,8 +39,8 @@ export default function QuizShell({ index, setIndex, total, answer, children }) 
         <ChevronLeft className="w-10 h-10 md:w-12 md:h-12 stroke-[3]" />
       </button>
 
-      <div key={index} className="quiz-slide w-full max-w-[1600px] h-full flex items-stretch justify-center gap-6">
-        {children}
+      <div key={index} className="quiz-slide relative w-full max-w-[1600px] h-full flex items-stretch justify-center gap-6">
+        {typeof children === 'function' ? children(showAnswer) : children}
       </div>
       <style>{`@keyframes quiz-slide { from { opacity: 0; transform: translateX(48px); } to { opacity: 1; transform: translateX(0); } } .quiz-slide { animation: quiz-slide 0.35s ease-out; }`}</style>
 
@@ -52,7 +52,7 @@ export default function QuizShell({ index, setIndex, total, answer, children }) 
         <ChevronRight className="w-10 h-10 md:w-12 md:h-12 stroke-[3]" />
       </button>
 
-      {showAnswer && !isIntro && (
+      {showAnswer && !isIntro && !inlineAnswer && (
         <div
           onClick={() => setShowAnswer(false)}
           className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-6 animate-fade-in cursor-pointer"
