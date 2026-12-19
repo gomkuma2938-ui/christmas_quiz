@@ -68,8 +68,8 @@ export default function SentenceQuiz({ index, setIndex }) {
             <LineCard lines={rightLines} lineAnswers={lineAnswers.slice(splitAt)} showAnswer={showAnswer} fontSize={fontSize} badge={2} />
           )}
           {showAnswer && (
-            <div className="absolute left-1/2 bottom-5 z-10 -translate-x-1/2 whitespace-nowrap rounded-full border-2 border-[#cb000b] bg-white/95 px-10 py-3 text-center font-black text-[#cb000b] shadow-2xl" style={{ fontSize: 'clamp(36px, min(6vh, 4vw), 72px)', lineHeight: 1.2 }}>
-              {current.a}
+            <div className="absolute left-1/2 bottom-14 z-10 flex -translate-x-1/2 items-center justify-center whitespace-nowrap rounded-full border-2 border-[#cb000b] bg-white/95 px-12 pt-3 pb-5 text-center font-black text-[#cb000b] shadow-2xl" style={{ fontSize: 'clamp(44px, min(8vh, 5.2vw), 96px)', lineHeight: 1 }}>
+              <span className="block -translate-y-[0.06em]">{current.a}</span>
             </div>
           )}
         </>
