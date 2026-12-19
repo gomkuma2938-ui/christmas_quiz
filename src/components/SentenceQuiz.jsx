@@ -64,12 +64,10 @@ export default function SentenceQuiz({ index, setIndex }) {
       {(showAnswer) => (
         <div className="flex h-full w-full flex-col gap-6">
           {showAnswer && (
-            <div className="answer-card h-[150px] w-full shrink-0 rounded-3xl border-2 border-[#cb000b] bg-white p-4 text-center">
-              <div className="flex h-full w-full items-center justify-center rounded-2xl border-2 border-[#fdc879] bg-[#fdf4e8] px-10 shadow-inner">
-                <span className="block translate-y-[0.04em] whitespace-nowrap font-black text-[#cb000b]" style={{ fontSize: 'clamp(52px, min(9vh, 6vw), 110px)', lineHeight: 1 }}>
-                  {current.a}
-                </span>
-              </div>
+            <div className="answer-card flex h-[150px] w-full shrink-0 items-center justify-center rounded-3xl border-2 border-[#fdc879] bg-[#fdf4e8] px-10 text-center">
+              <span className="block -translate-y-[0.08em] whitespace-nowrap font-black text-[#cb000b]" style={{ fontSize: 'clamp(52px, min(9vh, 6vw), 110px)', lineHeight: 1 }}>
+                {current.a}
+              </span>
             </div>
           )}
           <div className="flex min-h-0 w-full flex-1 items-stretch justify-center gap-6">
